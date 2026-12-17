@@ -51,4 +51,4 @@ python3 tools/make_store_shots.py shots-tall shots-ipad store/shots
 
 ## Design & scope
 
-See [GDD.md](GDD.md). This is M0 (full playable vertical slice: 5 nights × 3 zones, all systems, tests, CI, store screenshots). M1+ adds App Store Connect record, metadata, privacy, supply (excluding mainland China), build upload and review submission.
+See [GDD.md](GDD.md). M0 delivered the full playable vertical slice (5 nights × 3 zones, all systems, tests, CI, store screenshots). M1 platform is complete: App Store Connect record 6848532520, metadata, $2.99 price, 174-region supply (mainland China excluded), App Privacy (No Data Collected), 12 screenshots, signed build 1 (`b134abee-c26f-441c-a438-4c19011e42ae`, VALID), internal TestFlight, and version 1.0 submitted for review on 2026-12-17 (`WAITING_FOR_REVIEW`, submission `89967161-73c8-4c40-85c1-f3ba36892ce3`).

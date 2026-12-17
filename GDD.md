@@ -36,3 +36,12 @@ All illustration is procedural `_draw()` in `scripts/field_view.gd`: layered dun
 - 346 pure-rules checks + 208 real-scene integration checks pass headless.
 - 12 screenshots each at 720×1280, 1320×2868, 2064×2752; 6 iPhone + 6 iPad store canvases composed by `tools/make_store_shots.py`.
 - GitHub Actions CI runs import, both test suites, three screenshot passes and store composition.
+
+## M1 platform status (2026-12-17)
+
+- App Store Connect App Apple ID `6848532520`, bundle `com.lixing.hiddenones.sandpeople`, SKU `HIDDEN06SANDPEOPLE`, name `Sand People`, subtitle `Do not let the desert hear you`, $2.99, GAMES, 9+ (horror/fear and cartoon violence infrequent or mild).
+- Supply: 174 countries/regions; mainland China excluded.
+- App Privacy: No Data Collected, published; support/privacy/marketing pages live on GitHub Pages (200).
+- Screenshots: 6 iPhone (1320×2868) + 6 iPad (2064×2752), all COMPLETE.
+- Build 1 uploaded by `followdeck-ios/.github/workflows/sandpeople-ios-archive.yml` (run `50005417151`, success), VALID.
+- Internal TestFlight group `Internal` with 1 build and account holder invited; version 1.0 `WAITING_FOR_REVIEW` since 2026-12-17T08:12:13Z.
