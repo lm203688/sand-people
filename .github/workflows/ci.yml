@@ -1,0 +1,58 @@
+name: godot-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.8 (Linux)
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Import assets
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import
+
+      - name: Rules tests
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . -s res://tests/test_rules.gd
+
+      - name: Main-scene playthrough
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --fixed-fps 60 --path . -s res://tests/test_playthrough.gd -- --capture
+
+      - name: Capture screenshots (phone 9:16, tall iPhone, iPad 13)
+        run: |
+          mkdir -p shots shots-tall shots-ipad
+          xvfb-run -a -s "-screen 0 720x1280x24" ./Godot_v4.8-stable_linux.x86_64 \
+            --path . --rendering-driver opengl3 --audio-driver Dummy \
+            -s res://scripts/capture_shots.gd -- --capture
+          SANDPEOPLE_SHOT_DIR=$PWD/shots-tall xvfb-run -a -s "-screen 0 1320x2868x24" ./Godot_v4.8-stable_linux.x86_64 \
+            --path . --resolution 1320x2868 --rendering-driver opengl3 --audio-driver Dummy \
+            -s res://scripts/capture_shots.gd -- --capture
+          SANDPEOPLE_SHOT_DIR=$PWD/shots-ipad xvfb-run -a -s "-screen 0 2100x2800x24" ./Godot_v4.8-stable_linux.x86_64 \
+            --path . --resolution 2064x2752 --rendering-driver opengl3 --audio-driver Dummy \
+            -s res://scripts/capture_shots.gd -- --capture
+
+      - name: Compose store screenshots
+        run: |
+          python3 -m pip install --quiet pillow numpy
+          python3 tools/make_store_shots.py shots-tall shots-ipad store-shots-ci
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: sand-people-shots
+          path: |
+            shots/*.png
+            shots-tall/*.png
+            shots-ipad/*.png
+            store-shots-ci/*.png
+          if-no-files-found: error
