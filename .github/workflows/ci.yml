@@ -22,6 +22,12 @@ jobs:
       - name: Import assets
         run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import
 
+      - name: Boot main scene (export entry point smoke test)
+        run: |
+          set -o pipefail
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5 2>&1 | tee boot.log
+          ! grep -q "no main scene defined" boot.log
+
       - name: Rules tests
         run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . -s res://tests/test_rules.gd
 

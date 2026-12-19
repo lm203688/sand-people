@@ -7,6 +7,7 @@ config_version=5
 
 config/name="Hidden Ones: Sand People"
 config/description="A desert stealth survival game. Gather survey cores, manage light, noise and water, and cross five nights without letting the sand people hear you."
+run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://assets/icon.png"
 boot_splash/bg_color=Color(0.055, 0.043, 0.035, 1)
